@@ -4,17 +4,17 @@
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
-with "config/utui_core_config.gpr";
+with "config/baretty_core_config.gpr";
 
-project uTUI_Core is
+project BareTTY_Core is
 
    for Source_Dirs use ("source", "source/geometry", "source/implementation");
    for Object_Dir use ".objs";
 
    package Compiler is
-      for Switches ("Ada") use uTUI_Core_Config.Ada_Compiler_Switches
+      for Switches ("Ada") use BareTTY_Core_Config.Ada_Compiler_Switches
         & ("-gnaty-B");  --  check no use of AND/OR for boolean expressions
 
    end Compiler;
 
-end uTUI_Core;
+end BareTTY_Core;

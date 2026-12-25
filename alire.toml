@@ -1,9 +1,9 @@
-name = "utui_core"
-description = "uTUI: Core"
-website = "https://github.com/godunko/utui"
+name = "baretty_core"
+description = "BareTTY: Core"
+website = "https://github.com/godunko/baretty_core"
 version = "0.1.0-dev"
 long-description = """
-Text User Interface library for microcontrollers
+BareTTY: Core of Text User Interface for microcontrollers
 """
 
 authors = ["Vadim Godunko"]
@@ -23,7 +23,3 @@ a0b_awaits = "*"
 a0b_base = "*"
 a0b_callbacks = "*"
 atomic = "*"
-
-[[pins]]
-a0b_base = { path = "../a0b-base" }
-atomic = { path = "../atomic" }
