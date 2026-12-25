@@ -1,7 +1,18 @@
 
-# uTUI: Text User Interface for Microcontrollers
+# BareTTY: Core of Text User Interface on Microcontrollers
 
-Design decisions:
+This repository contains core components to build Text User Interfaces on microcontrollers:
+ * event loop
+ * cell buffers
+ * canvas
+ * rendering planner
+ * parser of input ANSI sequences
+ * encoder of output ANSI sequences
+
+You can find Widgets Toolkit in [BareTTY: Widgets Toolkit](https://github.com/godunko/baretty_widgets_tookit) repository.
+
+## Design decisions
+
  * application is executed outside of any interrupt contexts:
    * on `light` runtimes, for example, in Thread Mode of Cortex-M CPU
    * on tasking runtimes, application is executed in own task
