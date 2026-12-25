@@ -43,6 +43,14 @@ is
      (Self   : in out Rectangle;
       Vector : uTUI.Vectors.Vector);
 
+   procedure Intersect
+     (A : in out Rectangle;
+      B : Rectangle);
+
+   procedure Union
+     (A : in out Rectangle;
+      B : Rectangle);
+
    function Intersection
      (A : Rectangle;
       B : Rectangle) return Rectangle;
