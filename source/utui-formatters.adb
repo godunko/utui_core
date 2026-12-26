@@ -58,6 +58,10 @@ package body uTUI.Formatters is
          return;
       end if;
 
+      if Value = 0 and then Profile.Minimum_Digits = 0 then
+         return;
+      end if;
+
       if Output'Length = 0 then
          Status := Truncated;
 

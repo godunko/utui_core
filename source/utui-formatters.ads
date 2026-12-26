@@ -45,7 +45,7 @@ is
    type Integer_Options is record
       Minimum_Digits : Natural_32      := 1;
       --  Minimum number of digits to output, adding leading zeroes if
-      --  necessary.
+      --  necessary. Zero suppresses all output when formatting a zero value.
 
       Sign           : Sign_Mode       := Negative_Only;
       --  Sign mode.
