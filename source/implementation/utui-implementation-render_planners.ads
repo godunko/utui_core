@@ -9,6 +9,7 @@
 
 pragma Restrictions (No_Elaboration_Code);
 
+with uTUI.Canvases;
 with uTUI.Cell_Buffers;
 with uTUI.Rectangles;
 
@@ -17,7 +18,8 @@ package uTUI.Implementation.Render_Planners
 is
 
    type Render_Planner
-     (Buffer : not null access uTUI.Cell_Buffers.Static_Cell_Buffer'Class)
+     (Buffer : not null access uTUI.Cell_Buffers.Static_Cell_Buffer'Class;
+      Canvas : not null access uTUI.Canvases.Canvas'Class)
    is private;
 
    procedure Initialize
@@ -36,7 +38,8 @@ is
 private
 
    type Render_Planner
-     (Buffer : not null access uTUI.Cell_Buffers.Static_Cell_Buffer'Class)
+     (Buffer : not null access uTUI.Cell_Buffers.Static_Cell_Buffer'Class;
+      Canvas : not null access uTUI.Canvases.Canvas'Class)
    is record
       Target        : uTUI.Rectangles.Rectangle;
       Cursor_Column : uTUI.Column_Coordinate := 0;

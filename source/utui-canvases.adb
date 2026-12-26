@@ -79,13 +79,15 @@ package body uTUI.Canvases is
       Area  : uTUI.Rectangles.Rectangle;
       Style : uTUI.Styles.Style)
    is
-      Clipped  : constant uTUI.Rectangles.Rectangle :=
+      Clipped  : uTUI.Rectangles.Rectangle :=
         uTUI.Rectangles.Intersection
           (Area, uTUI.Cell_Buffers.Get_Bounds (Self.Buffer.all));
       Position : uTUI.Points.Point;
       Cell     : uTUI.Cell_Buffers.Cell;
 
    begin
+      Clipped := uTUI.Rectangles.Intersection (Clipped, Self.Drawing_Area);
+
       if uTUI.Rectangles.Is_Empty (Clipped) then
          return;
       end if;
@@ -113,9 +115,12 @@ package body uTUI.Canvases is
       Cell : uTUI.Cell_Buffers.Cell;
 
    begin
-      Cell := uTUI.Cell_Buffers.Get (Self.Buffer.all, Self.Text_Position);
-      Cell.Code := Character;
-      uTUI.Cell_Buffers.Set (Self.Buffer.all, Self.Text_Position, Cell);
+      if uTUI.Rectangles.Contains (Self.Drawing_Area, Self.Text_Position) then
+         Cell := uTUI.Cell_Buffers.Get (Self.Buffer.all, Self.Text_Position);
+         Cell.Code := Character;
+         uTUI.Cell_Buffers.Set (Self.Buffer.all, Self.Text_Position, Cell);
+      end if;
+
       Self.Text_Position := @ + (0, 1);
    end Put;
 
@@ -131,6 +136,16 @@ package body uTUI.Canvases is
          Put (Self, C);
       end loop;
    end Put;
+
+   ----------------------
+   -- Set_Drawing_Area --
+   ----------------------
+
+   not overriding procedure Set_Drawing_Area
+     (Self : in out Canvas; Area : uTUI.Rectangles.Rectangle) is
+   begin
+      Self.Drawing_Area := Area;
+   end Set_Drawing_Area;
 
    ----------------
    -- Start_Text --

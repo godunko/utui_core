@@ -77,6 +77,7 @@ package body uTUI.Implementation.Render_Planners is
       Self.Buffer.Set_Origin
         ((Row    => Self.Cursor_Row,
           Column => Self.Cursor_Column));
+      Self.Canvas.Set_Drawing_Area (Area);
 
       if Area.Bottom < Self.Target.Bottom then
          Self.Cursor_Row := Area.Bottom;

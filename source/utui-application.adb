@@ -24,11 +24,11 @@ package body uTUI.Application is
 
    Input_Parser : uTUI.Implementation.ANSI_Input_Parsers.ANSI_Input_Parser;
    Frame        : aliased uTUI.Cell_Buffers.Static_Cell_Buffer (256, 256, 256);
-   Canvas       : uTUI.Canvases.Canvas (Frame'Access);
+   Canvas       : aliased uTUI.Canvases.Canvas (Frame'Access);
    Shell        : uTUI.Shells.Shell_Access;
    Buffer       : aliased uTUI.Code_Unit_Array := [1 .. 4_096 => <>];
    Planner      : uTUI.Implementation.Render_Planners.Render_Planner
-                    (Frame'Access);
+                    (Frame'Access, Canvas'Access);
    Sensor       : uTUI.Events.Sensor_Identifier;
 
    type Wakeup_Reason is
