@@ -180,6 +180,8 @@ is
    DIGIT_ONE    : constant Code_Point := 16#0031#;  --  '1'
    MINUS_SIGN   : constant Code_Point := 16#2212#;  --  '−'
    LIGHT_SHADE  : constant Code_Point := 16#2591#;  --  '░'
+   SQUARE_MA    : constant Code_Point := 16#3383#;  --  '㎃'
+   SQUARE_MV    : constant Code_Point := 16#33B7#;  --  '㎷'
 
 private
 
