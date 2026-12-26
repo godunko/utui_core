@@ -171,7 +171,9 @@ is
 
    type Code_Unit_Array is array (Positive_32 range <>) of Code_Unit;
 
-   LIGHT_SHADE : constant Code_Point := 16#2591#;
+   DIGIT_ZERO  : constant Code_Point := 16#0030#;  --  '0'
+   DIGIT_ONE   : constant Code_Point := 16#0031#;  --  '1'
+   LIGHT_SHADE : constant Code_Point := 16#2591#;  --  '░'
 
 private
 
