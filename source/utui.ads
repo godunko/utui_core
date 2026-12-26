@@ -167,13 +167,19 @@ is
    type Code_Point is
      new A0B.Types.Enumerable.Enumerable_21 range 0 .. 16#10_FFFF#;
 
+   type Code_Point_Array is array (Positive_32 range <>) of Code_Point;
+
    type Code_Unit is new A0B.Types.Enumerable.Enumerable_8;
 
    type Code_Unit_Array is array (Positive_32 range <>) of Code_Unit;
 
-   DIGIT_ZERO  : constant Code_Point := 16#0030#;  --  '0'
-   DIGIT_ONE   : constant Code_Point := 16#0031#;  --  '1'
-   LIGHT_SHADE : constant Code_Point := 16#2591#;  --  '░'
+   SPACE        : constant Code_Point := 16#0020#;  --  ' '
+   PLUS_SIGN    : constant Code_Point := 16#002B#;  --  '+'
+   HYPHEN_MINUS : constant Code_Point := 16#002D#;  --  '-'
+   DIGIT_ZERO   : constant Code_Point := 16#0030#;  --  '0'
+   DIGIT_ONE    : constant Code_Point := 16#0031#;  --  '1'
+   MINUS_SIGN   : constant Code_Point := 16#2212#;  --  '−'
+   LIGHT_SHADE  : constant Code_Point := 16#2591#;  --  '░'
 
 private
 
