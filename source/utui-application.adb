@@ -32,7 +32,7 @@ package body uTUI.Application is
    Sensor       : uTUI.Events.Sensor_Identifier;
 
    type Wakeup_Reason is
-     (Terminal_Input, Terminal_Output, Sensor_Notification);
+     (Terminal_Input, Terminal_Output, Sensor_Notification, Redraw_Check);
 
    type Wakeup_Reason_Set is
      array (Wakeup_Reason) of Boolean with Component_Size => 1, Size => 32;
@@ -203,6 +203,7 @@ package body uTUI.Application is
          if not Output_Active then
             if not Rendering_Active then
                Shell.Query_Draw (Bounds);
+               Done_Reasons (Redraw_Check) := True;
 
                if not uTUI.Rectangles.Is_Empty (Bounds) then
                   Rendering_Active := True;
@@ -224,12 +225,14 @@ package body uTUI.Application is
 
                else
                   Rendering_Active := False;
+                  Done_Reasons (Redraw_Check) := False;
                end if;
             end if;
          end if;
 
          if Done_Reasons (Terminal_Input)
            and then (Output_Active or else not Rendering_Active)
+           and then (Output_Active or else Done_Reasons (Redraw_Check))
          then
             A0B.Awaits.Suspend_Until_Callback (Await, Success);
 
