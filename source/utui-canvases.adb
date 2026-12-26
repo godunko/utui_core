@@ -117,6 +117,7 @@ package body uTUI.Canvases is
    begin
       if uTUI.Rectangles.Contains (Self.Drawing_Area, Self.Text_Position) then
          Cell := uTUI.Cell_Buffers.Get (Self.Buffer.all, Self.Text_Position);
+         Blend (Cell, Self.Text_Style);
          Cell.Code := Character;
          uTUI.Cell_Buffers.Set (Self.Buffer.all, Self.Text_Position, Cell);
       end if;
