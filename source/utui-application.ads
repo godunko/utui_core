@@ -6,6 +6,7 @@
 
 --  uTUI application entry points
 
+with uTUI.Events;
 with uTUI.Shells;
 
 package uTUI.Application is
@@ -17,5 +18,7 @@ package uTUI.Application is
    procedure Finalize;
 
    procedure Set_Shell (Shell : not null uTUI.Shells.Shell_Access);
+
+   procedure Notify (Sensor : uTUI.Events.Sensor_Identifier);
 
 end uTUI.Application;

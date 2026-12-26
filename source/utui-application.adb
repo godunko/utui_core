@@ -13,7 +13,6 @@ with A0B.Callbacks.Generic_Parameterless;
 with Atomic.Unsigned_32;
 
 with uTUI.Canvases;
-with uTUI.Events;
 with uTUI.Cell_Buffers;
 with uTUI.Implementation.ANSI_Input_Parsers;
 with uTUI.Implementation.ANSI_Output_Encoders;
@@ -30,8 +29,10 @@ package body uTUI.Application is
    Buffer       : aliased uTUI.Code_Unit_Array := [1 .. 4_096 => <>];
    Planner      : uTUI.Implementation.Render_Planners.Render_Planner
                     (Frame'Access);
+   Sensor       : uTUI.Events.Sensor_Identifier;
 
-   type Wakeup_Reason is (Terminal_Input, Terminal_Output);
+   type Wakeup_Reason is
+     (Terminal_Input, Terminal_Output, Sensor_Notification);
 
    type Wakeup_Reason_Set is
      array (Wakeup_Reason) of Boolean with Component_Size => 1, Size => 32;
@@ -91,6 +92,17 @@ package body uTUI.Application is
 
       return Value;
    end Mask;
+
+   ------------
+   -- Notify --
+   ------------
+
+   procedure Notify (Sensor : uTUI.Events.Sensor_Identifier) is
+   begin
+      Application.Sensor := Sensor;
+      Atomic.Unsigned_32.Op_OR (Wakeup_Reasons, Mask (Sensor_Notification));
+      A0B.Callbacks.Emit (Wakeup_Callback);
+   end Notify;
 
    -----------------------
    -- On_Terminal_Input --
@@ -174,6 +186,16 @@ package body uTUI.Application is
             else
                Done_Reasons (Terminal_Input) := True;
             end if;
+         end if;
+
+         --  Handle sensor notifications
+
+         if not Done_Reasons (Sensor_Notification) then
+            Event := (Kind => uTUI.Events.Sensor, Sensor => Sensor);
+
+            Shell.Dispatch_Event (Event);
+
+            Done_Reasons (Sensor_Notification) := True;
          end if;
 
          --  Continue a redraw only when the output buffer is available.

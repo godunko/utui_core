@@ -8,7 +8,7 @@ package uTUI.Events
   with Pure, No_Elaboration_Code_All
 is
 
-   type Event_Kind is (None, Response, Char, Key);
+   type Event_Kind is (None, Response, Char, Key, Sensor);
 
    type Key_Kind is
      (Key_Escape,
@@ -43,6 +43,8 @@ is
       end case;
    end record;
 
+   type Sensor_Identifier is new Unsigned_32;
+
    type Event (Kind : Event_Kind := None) is record
       case Kind is
          when None =>
@@ -64,6 +66,9 @@ is
                when others =>
                   null;
             end case;
+
+         when Sensor =>
+            Sensor : Sensor_Identifier;
       end case;
    end record;
 
